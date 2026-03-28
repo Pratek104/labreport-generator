@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Report Generator | AI-Powered Document Creation</title>
+    <meta name="description" content="Generate professional lab reports instantly using AI. Create, preview, edit, and download in DOCX or PDF format.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">📝</span>
+                <h1>Lab Report Generator</h1>
+            </div>
+            <div class="header-actions">
+                <button id="newDocBtn" class="btn btn-secondary">
+                    <span class="icon">+</span> New Document
+                </button>
+                <div class="download-group">
+                    <button id="downloadDocxBtn" class="btn btn-primary" disabled>
+                        <span class="icon">📄</span> Download DOCX
+                    </button>
+                    <button id="downloadPdfBtn" class="btn btn-accent" disabled>
+                        <span class="icon">📕</span> Download PDF
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Topic Input -->
+            <aside class="left-panel">
+                <div class="panel-header">
+                    <h2>📚 Topics</h2>
+                    <span class="topic-count" id="topicCount">0 topics</span>
+                </div>
+
+                <!-- Topic Input Form -->
+                <div class="topic-input-section">
+                    <div class="input-group">
+                        <label for="topicInput">Enter Lab Topic</label>
+                        <textarea 
+                            id="topicInput" 
+                            placeholder="e.g., Write a lab report on implementing bubble sort algorithm in Java"
+                            rows="3"
+                        ></textarea>
+                    </div>
+                    <button id="generateBtn" class="btn btn-generate">
+                        <span class="btn-icon">✨</span>
+                        <span class="btn-text">Generate Report</span>
+                        <span class="btn-loading" style="display: none;">
+                            <span class="spinner"></span> Generating...
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Topics List -->
+                <div class="topics-list" id="topicsList">
+                    <div class="empty-state" id="emptyState">
+                        <span class="empty-icon">📋</span>
+                        <p>No topics yet</p>
+                        <span class="empty-hint">Enter a topic above to generate your first lab report</span>
+                    </div>
+                </div>
+
+                <!-- Add New Topic Button -->
+                <div class="add-topic-section" id="addTopicSection" style="display: none;">
+                    <button id="addNewTopicBtn" class="btn btn-add-topic">
+                        <span class="icon">➕</span> Add New Topic
+                    </button>
+                    <p class="add-hint">Adds a new page to your document</p>
+                </div>
+            </aside>
+
+            <!-- Right Panel - Document Preview -->
+            <section class="right-panel">
+                <div class="preview-header">
+                    <h2>📄 Document Preview</h2>
+                    <div class="preview-controls">
+                        <button id="lockToggle" class="btn btn-icon" title="Toggle Edit Mode">
+                            <span class="lock-icon" id="lockIcon">🔒</span>
+                            <span class="lock-text" id="lockText">Locked</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="document-preview" id="documentPreview">
+                    <div class="preview-empty" id="previewEmpty">
+                        <div class="preview-empty-content">
+                            <span class="preview-icon">📝</span>
+                            <h3>Your document will appear here</h3>
+                            <p>Generate a topic to see a live preview of your lab report</p>
+                        </div>
+                    </div>
+
+                    <div class="document-paper" id="documentPaper" style="display: none;">
+                        <!-- Document content will be rendered here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Status Bar -->
+        <footer class="status-bar">
+            <div class="status-left">
+                <span id="statusText">Ready</span>
+            </div>
+            <div class="status-right">
+                <span id="sessionInfo">Session: Not started</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
